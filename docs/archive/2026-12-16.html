@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Brief — 16/12/2026</title>
+<style>
+  :root {
+    --board-bg: #14171A; --board-line: #262B31; --paper-bg: #FAF8F3; --paper-line: #E4E0D6;
+    --ink: #1E2024; --ink-soft: #6B6A63; --ink-inv: #E9E7E0; --ink-inv-soft: #9AA0A6;
+    --pos: #4FAE7D; --neg: #D9584F; --flat: #9AA0A6; --amber: #C68A2E;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper-bg); color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:920px; margin:0 auto; }
+  .board { background:var(--board-bg); color:var(--ink-inv); padding:28px 20px 22px; }
+  .eyebrow { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-inv-soft); margin:0 0 10px; }
+  .headline { font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:26px;
+    line-height:1.35; margin:0 0 20px; max-width:640px; font-weight:500; }
+  .strip { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+  .chip { font-family:"SF Mono","IBM Plex Mono",Consolas,"Courier New",monospace; font-size:12.5px;
+    border:1px solid var(--board-line); border-radius:3px; padding:7px 10px; display:flex; gap:8px; align-items:baseline; }
+  .chip-name { color:var(--ink-inv-soft); }
+  .chip-price { color:var(--ink-inv); }
+  .chip.pos .chip-pct { color:var(--pos); }
+  .chip.neg .chip-pct { color:var(--neg); }
+  .chip.flat .chip-pct { color:var(--flat); }
+  table { width:100%; border-collapse:collapse; font-family:"SF Mono","IBM Plex Mono",Consolas,"Courier New",monospace; font-size:13px; }
+  .main-table { table-layout:fixed; }
+  .main-table th:nth-child(1), .main-table td:nth-child(1) { width:19%; }
+  .main-table th:nth-child(2), .main-table td:nth-child(2) { width:13%; }
+  .main-table th:nth-child(3), .main-table td:nth-child(3) { width:11%; }
+  .main-table th:nth-child(4), .main-table td:nth-child(4) { width:16%; }
+  .main-table th:nth-child(5), .main-table td:nth-child(5) { width:41%; }
+  td[data-label]::before { content:none; }
+  th { text-align:left; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:11px; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--ink-inv-soft); font-weight:500; padding:0 10px 10px; border-bottom:1px solid var(--board-line); }
+  td { padding:12px 10px; border-bottom:1px solid var(--board-line); vertical-align:top; }
+  .tk { font-weight:600; white-space:nowrap; }
+  .tk-name { font-family:-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink-inv-soft); font-size:11px; font-weight:400; }
+  .num { text-align:right; white-space:nowrap; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); } .flat { color:var(--flat); }
+  .news { font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:12.5px; color:var(--ink-inv); }
+  .news a { text-decoration:underline; text-decoration-color:var(--board-line); }
+  .src { color:var(--ink-inv-soft); }
+  .flag { font-size:11px; color:var(--amber); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; margin-left:4px; }
+  .paper { padding:30px 20px 40px; }
+  .paper h2 { font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:19px; margin:0 0 16px; }
+  .paper th { color:var(--ink-soft); }
+  .paper .src, .paper .tk-name { color:var(--ink-soft); }
+  .trend { font-weight:700; margin-left:2px; }
+  .section { margin-bottom:36px; }
+  .tr-grid { display:flex; gap:14px; flex-wrap:wrap; }
+  .tr-card { flex:1; min-width:160px; border:1px solid var(--paper-line); border-radius:8px; padding:14px 16px; }
+  .tr-label { font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); margin-bottom:8px; }
+  .tr-stat { font-family:"SF Mono","IBM Plex Mono",Consolas,"Courier New",monospace; font-size:30px; font-weight:600; line-height:1; margin-bottom:8px; }
+  .tr-sub { font-size:12px; color:var(--ink-soft); line-height:1.6; }
+  .size-table th, .size-table td { border-bottom:1px solid var(--paper-line); }
+  .macro-block { margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--paper-line); }
+  .macro-block:last-child { border-bottom:none; }
+  .macro-block h3 { font-size:14px; margin:0 0 8px; font-weight:600; }
+  .tag { font-size:10.5px; font-weight:500; padding:2px 7px; border-radius:10px; margin-left:6px; letter-spacing:.02em; }
+  .tag.pos { background:rgba(79,174,125,.15); color:#2F7B4F; }
+  .tag.neg { background:rgba(217,88,79,.15); color:#A63A2E; }
+  .tag.flat { background:rgba(154,160,166,.18); color:#6B6A63; }
+  .macro-block ul { margin:0; padding-left:18px; color:var(--ink-soft); font-size:13.5px; line-height:1.7; }
+  .macro-block a { text-decoration-color:var(--paper-line); }
+  .archive { font-size:12.5px; color:var(--ink-soft); }
+  .archive a { margin-right:12px; display:inline-block; text-decoration-color:var(--paper-line); }
+  footer { padding:20px 20px 40px; font-size:12px; color:var(--ink-soft); line-height:1.6; border-top:1px solid var(--paper-line); }
+  @media (max-width:640px) {
+    table, thead, tbody, th, td, tr { display:block; width:auto !important; }
+    thead { display:none; }
+    tr { padding:12px 0; border-bottom:1px solid var(--board-line); }
+    tbody tr:last-child { border-bottom:none; }
+    td { border:none; padding:3px 0; }
+    td[data-label]::before { content:attr(data-label) ": "; color:var(--ink-inv-soft);
+      font-family:-apple-system,"Segoe UI",Roboto,sans-serif; font-size:11px; }
+    td.tk[data-label]::before { content:none; }
+    .num { text-align:left; }
+    .headline { font-size:22px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="board">
+    <p class="eyebrow">Market Brief &middot; Wednesday 16 December 2026, 02:57 CET</p>
+    <p class="headline">Il tono delle notizie è contrastato, senza una direzione chiara.</p>
+    <div class="strip"><div class="chip neg"><span class="chip-name">S&amp;P 500</span><span class="chip-price">6,893.46</span><span class="chip-pct">-1.30%</span></div><div class="chip neg"><span class="chip-name">Nasdaq Composite</span><span class="chip-price">23,106.43</span><span class="chip-pct">-0.87%</span></div><div class="chip neg"><span class="chip-name">Dow Jones</span><span class="chip-price">47,713.51</span><span class="chip-pct">-1.62%</span></div><div class="chip flat"><span class="chip-name">Euro Stoxx 50</span><span class="chip-price">6,075.15</span><span class="chip-pct">-0.00%</span></div><div class="chip flat"><span class="chip-name">FTSE MIB</span><span class="chip-price">49,258.00</span><span class="chip-pct">+0.04%</span></div><div class="chip neg"><span class="chip-name">Bitcoin</span><span class="chip-price">44,594.28</span><span class="chip-pct">-2.41%</span></div><div class="chip pos"><span class="chip-name">Ethereum</span><span class="chip-price">1,389.54</span><span class="chip-pct">+0.44%</span></div></div>
+    <table class="main-table">
+      <thead><tr><th>Titolo</th><th>Prezzo</th><th>Var.</th><th>Sentiment notizie</th><th>Notizia principale</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tk" data-label="Titolo">AAPL<div class="tk-name">Apple</div></td>
+          <td class="num" data-label="Prezzo">332.67</td>
+          <td class="num neg" data-label="Var.">-1.77%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOZi1aZ2ptRHU0a1VDS1Z0ZVQzeDNMR1VIR2I4aDZ1VmxIWHBkcmxBMG8yWmhmbWpRQkI2dXUyX3o2LThYVHcwN2JpLXVITDNrNXdoQnFFaTcySmdVaGRWaWhqSHo3aWE1WXlSLVk1WXlJM0xwNURVWjM0NDlxR2FfVUNYZUZibW5kVjAtRDFRNUI2b2U0?oc=5" target="_blank" rel="noopener">Here&#x27;s Why Apple (AAPL) Fell More Than Broader Market - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">MSFT<div class="tk-name">Microsoft</div></td>
+          <td class="num" data-label="Prezzo">428.19</td>
+          <td class="num neg" data-label="Var.">-2.66%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPSHFVaS02ZWlyZWt1dTdldzdXSl9oeW1EY283NTVPWWlyMXgtdXM5MFpyclAzcjZkRlNUY0RfeFBKdTgtNS1TcFI4blpYSU5kMDNReE5yY0Myak9vVWVjQ1FGN3RCRTFqcjlKaWtJUE94TXNDZnE1LUozQjJPRGg5WF91cXdoaHpWQUtvTUVpMktZMHZpaHU4cg?oc=5" target="_blank" rel="noopener">Microsoft (MSFT) Stock Moves -1.30%: What You Should Know - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">GOOGL<div class="tk-name">Alphabet</div></td>
+          <td class="num" data-label="Prezzo">266.59</td>
+          <td class="num neg" data-label="Var.">-0.84%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkw1NVkyZzZPLTlHX0tPdENZdU4zRjZLR1kyVVVvSUJueEg3eURUdW1qckJCaDk2YUhGQnhjUEtJS1JDdXVqLV9SXzNsRG5BTTRISWJtckI3Zm9OY1ByU00zSF90ZmlITnRDNDk0bEtPLUV6bG9vT21BRXpxei1HaUtHX0I5R291MEdDMzVRTW5WQklnNlRlM085Ul8xU0wzZVJJZm1mX2Rsel96LVl0Nk5fUkxwM0xGUkE?oc=5" target="_blank" rel="noopener">GOOG Stock $263: Fifth Loss, Lowest Close Since Oct 2025 - FinanceFeeds</a> <span class="src">— FinanceFeeds</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">AMZN<div class="tk-name">Amazon</div></td>
+          <td class="num" data-label="Prezzo">253.28</td>
+          <td class="num pos" data-label="Var.">+0.35%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxQV2FWaXREOUtJd3BGQXZFRldHbmFkQTR5MUxYSlVlQ0VhTUpFRkdQN3YxNlFNbHhSWlNhOFR2X2Q3eXFSN015MFJ4TFh0Y3JfWWd0a0c2RGEzLUJIaWxPclYzWFo4RkhsejBhX3UzQ3JmVXlnOFR2SENtNzY1S28tQUVrTW0zVW9KdzVz?oc=5" target="_blank" rel="noopener">Prediction: Amazon Stock Will Be Worth This Much by the End of 2027 - Nasdaq</a> <span class="src">— Nasdaq</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">NVDA<div class="tk-name">Nvidia</div></td>
+          <td class="num" data-label="Prezzo">123.62</td>
+          <td class="num neg" data-label="Var.">-3.07%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxPa0E2MFFjYTZjc0lwdkN6Ymg5SndZY1l2Ni1RNEU0RWFrZS16V0doMVdLa1ZFOEV2bXN4T1BJWS1NS1h3UmFrWDlSR1RWcjdNSjhjRjlxYmVIOW5YeGQyblA4ZGZ0Q1V1YlhxMzdVRFdLeXA5MTR3VHNSSWx4ZVpCbzJqOGYtclhCSUdJNUdmUkdVdHVhNmpqNQ?oc=5" target="_blank" rel="noopener">NVDA: Nvidia Stock Hits Fresh 52-Week Low as AI Fears Deepen - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">META<div class="tk-name">Meta</div></td>
+          <td class="num" data-label="Prezzo">659.14</td>
+          <td class="num neg" data-label="Var.">-4.03%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOa1p0QjVSMHJGRzJIQVQ1Tndaa2l4YWFLQkZuSjRDQ3ZtMHg3SVJUbjVSQU0yQUR1VVhvdnluRzg5cHBUaFpTcExBZTAxR2FxVURVTVg3SEItTktmNW5uYmdCOEpGekpBdmFtazJDaGFSUkZ2QWNoN3lRTVJqMGxreExnWDRxek55d1ZFbWRPdndyY0V2X0F3N1psVVU5LV9FOTkxeWhn?oc=5" target="_blank" rel="noopener">What&#x27;s Going On With Meta Platforms Stock Tuesday? - Benzinga</a> <span class="src">— Benzinga</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">TSLA<div class="tk-name">Tesla</div></td>
+          <td class="num" data-label="Prezzo">362.57</td>
+          <td class="num pos" data-label="Var.">+3.84%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOU0poZlRXbzZ4TGF4UktBREp5X19uUjRZM2Z2bVktclN4N2VtTWJsSEhFelRUMHlJYS1SVFV4ZmNXRGp2UDRHM1RFb0JLVG5rZi00WTRnRkJJd1FfcXR5Z1pMSTcyZTFTbmVLVWczOEhvR1hESmpYSlFMVlVyTjh1MElOYnJXazJfQ0RibGRDdUhNbW94dWdkZw?oc=5" target="_blank" rel="noopener">Tesla (TSLA) Gains As Market Dips: What You Should Know - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">JPM<div class="tk-name">JPMorgan</div></td>
+          <td class="num" data-label="Prezzo">294.09</td>
+          <td class="num neg" data-label="Var.">-2.91%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPLVFKN2tQd0tUZ1ROOHJEVjd6RHItRVhEQ2d6UXIxMkF4aUN2Yk5lOV9wSlpzNUdaekEzVFlnNWNFVUx4NndxeGM5RmRvWE1oUFpGQ1ZXZG82dHQ4VTZXMXdTU3hKa3pJNFg1OEl6X1lfY0JscWpOcElOelRhdDhpdHBfdmlVem5XNjZCOXRYRDVTREdNckNCOHMtMkpLaHVEa2U3ci1HN3Fsbm96WUpfa0V3UQ?oc=5" target="_blank" rel="noopener">JPMorganChase Declares Preferred Stock Dividends - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">XOM<div class="tk-name">ExxonMobil</div></td>
+          <td class="num" data-label="Prezzo">151.23</td>
+          <td class="num neg" data-label="Var.">-0.86%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFB4ZnRxVkdidkN5Z1huOFMzaWQ1a3BTLW5tTi1pUDlzVENHeVVSd2gxMm5MNmFiX1lrZlBtb0NBX2dhMEgyWjZhY2I5NXo4OGZN?oc=5" target="_blank" rel="noopener">ExxonMobil Holdings Corporation (XOM) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</a> <span class="src">— Yahoo! Finance Canada</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ASML.AS<div class="tk-name">ASML</div></td>
+          <td class="num" data-label="Prezzo">1,214.60</td>
+          <td class="num flat" data-label="Var.">-0.02%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZ0R6S0laLXZqNWs5SFZXTlRIU0FfWVg1azNVMDU4a2ozTVFQaVRlU0ZGdmctYU5DRl9pXzFwNElpUEFpM3dxMmI3VXZDTWlaVUIyV3I1bmMtRE1nV1NhWWRvZnAzam9LS2pBNWZsN3JSeXIxRmZmTmliOFlLekJyT1hCbWIyQWtKcVhTeHZDakVkbmdFSGxKUVZmdWJhcWp2QTlQRWlXcEhRUQ?oc=5" target="_blank" rel="noopener">3 Monster Semiconductor Stocks to Buy Before the End of the Year -- Including ASML Holding - The Motley Fool</a> <span class="src">— The Motley Fool</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">MC.PA<div class="tk-name">LVMH</div></td>
+          <td class="num" data-label="Prezzo">380.55</td>
+          <td class="num neg" data-label="Var.">-1.92%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTFBIR2JhOC03Q3BwenFjVzR0ZEd0Y09vdFNNU1cyaUZDbWVXNzhaVlowcWFCSnU5a3EwVGZadlhEaU5meUNmZ1gwdVRLaV9TaXZ3TVFj?oc=5" target="_blank" rel="noopener">LVMH Moët Hennessy - Louis Vuitton, Société Européenne (LVMUY) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</a> <span class="src">— Yahoo! Finance Canada</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">SAP.DE<div class="tk-name">SAP</div></td>
+          <td class="num" data-label="Prezzo">184.02</td>
+          <td class="num pos" data-label="Var.">+0.49%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE9WdXBLdlBPeG9wOVZ3UEhuSXhuNFIyckhURkJwb2VpTm12dnI0TEc2TV82Y2VpMjRWU0J2YnpJSHYyZmYxVGxTQ1Z3aHcyVlQ0SVNVZw?oc=5" target="_blank" rel="noopener">SAP SE (SAP.DE) Stock Price, News, Quote &amp; History - Yahoo! Finance Canada</a> <span class="src">— Yahoo! Finance Canada</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ENI.MI<div class="tk-name">Eni</div></td>
+          <td class="num" data-label="Prezzo">23.33</td>
+          <td class="num neg" data-label="Var.">-0.64%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxQR3lyUWt2dFBJTWxNYkJtTEN6b0VqSUdLQzFlZ0pJTWFPSEphUHlJSEY4cU9SRE9tTzlRa1RVLVpaTjR4clM5ZzFmenA1LU1zQ0F1bE5CeFY4TTk2Y1gzVjVMZDliaS1odXhOSHVzMTZXbzhReEJ5MWczMFRrSEdwWURZZElfT0tnajhBQVc4S0l2R3U5T2FMSC1VaHA5UQ?oc=5" target="_blank" rel="noopener">Are Investors Undervaluing BP (BP) Right Now? - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">UCG.MI<div class="tk-name">UniCredit</div></td>
+          <td class="num" data-label="Prezzo">78.43</td>
+          <td class="num pos" data-label="Var.">+0.95%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNUE5hQkJzWUpTZnR2TzJROGhqQzBfOURJa1JwdENLS2w0SGxFZXpGbHdRSXlZNlVySkw4YWxHeXFRU0tjMldxZ0JJd0pwU180VTRvaXdENlI2X3VtOENjdUVVdG42QU81MVdVTG9yXzkwaC1SNGlzZVFYdkpCbjJtZlU1R0NhLVdsWGszTWxPdW9aSWJBZl8xdTBWUXRrS2tIS1JmU3FvZVhzaW5JVW4yU2VyX3k1dw?oc=5" target="_blank" rel="noopener">UniCredit Upgraded by S&amp;P as Commerzbank to Lower Italy Exposure - Bloomberg</a> <span class="src">— Bloomberg</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">BTC-USD<div class="tk-name">Bitcoin</div></td>
+          <td class="num" data-label="Prezzo">44,581.75</td>
+          <td class="num neg" data-label="Var.">-2.44%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlB6Vy02VzFrcmUzcHpTcFhaU2l3MVFCSENCUkVRblZCX0RGeURMOFZZcDFBeHh1T042bEluYXFhV0VDSlQxdjV3TjR5S25XVjFPU3lKMG9nXzdDWGVWYXZzVTktQkJ1al9Xb1hERGJJSTVSX0lDMUY2Wkk2cGlHbzZPQ1hyX1NPcHFMQlNkTTJhZGVXZUN5ZFNTZjFCMG1qdUlhcU9QWU56Z25CRmFOQ0RESlR2TmM5V2c?oc=5" target="_blank" rel="noopener">Opinion | Bitcoin’s plunge shows why the ‘digital Fort Knox’ was always absurd - The Washington Post</a> <span class="src">— The Washington Post</span></td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ETH-USD<div class="tk-name">Ethereum</div></td>
+          <td class="num" data-label="Prezzo">1,389.18</td>
+          <td class="num pos" data-label="Var.">+0.42%</td>
+          <td class="flat" data-label="Sentiment">Misto <span class="trend flat" title="stabile sulle ultime 5 esecuzioni">–</span> </td>
+          <td class="news" data-label="Notizia principale"><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTFBwTTlSUkU2ZmVIU3Fka1dhU3RfcmJhWEJ5N3RJUW45TGpfYmhVNlpPOU5LOTVXS3VobzUySU1wUGhYdnk2aXJocHotOW9fNTVXYmUzRW1R?oc=5" target="_blank" rel="noopener">Ethereum ETH (ETH-USD) Live Price, News, Chart &amp; Price History - Yahoo! Finance Canada</a> <span class="src">— Yahoo! Finance Canada</span></td>
+        </tr></tbody>
+    </table>
+  </div>
+  <div class="paper">
+    <div class="section">
+      <h2>Eventi macro di oggi</h2>
+      
+        <div class="macro-block">
+          <h3>Federal Reserve interest rates <span class="tag flat">Misto</span></h3>
+          <ul><li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxORE1VMzJneGt4dnhVVXdIbzVoZTJTU3hTNzVwLW5jRkFOWXJZRm9pTVJkekxOSVQzcTFvUkNWN0dhODduMmUzVENZRHdOODRtTDBwcVpzd1A3N0o0ZG1Zc2w0ZFNJbU1BeV94NnFuSGUxNHFyUlcycXZxM3oxVFRkT3pPRVUxaDNnNlBjS1E3ZXNnRmRmeGhRQzRHRkJUYS1hTE5qZw?oc=5" target="_blank" rel="noopener">The Federal Reserve Keeps Hiking Interest Rates: Will It Crash the Stock Market? - Nasdaq</a> <span class="src">— Nasdaq</span></li><li><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNX3NMLXhhYU1lOVVLWU9sY0k0SDUyQnEwMG9SZ1RzNHZobTIyYk9KWGJlOGhic3FKdlQ2NXlIVDF6SW1oRlNWZlY2NHlNLWlnNGoybzAwLWlkV3V1Q1ZtM21KS2FLTy02NEF6VjY4UmFNc2hYa21mRURlSkJYZWxtc1R3VmRYZFlKNUU3NzZiMkZGNGJZcG1xZUNCN0RQNkRndEVPb9IBqgFBVV95cUxOU1FSZ3pWOURaQUxBS296TzBtRFFGclJXTnpLYWwzZXU1Q01kcVZUczBxUDAwR3FaYmFZdzlXUWM2T0Q3TDVldm9nSVY4OERYRUtkdm5sdndPSU1ETU1yc3BuMEpXLTd2VFFZRTVQcWdMZFdEZ0EzYjhTS200RFBkZy1jbE01WVhVbEgyX1Z2dXc4MWxmbXd6cl9pSlp2TDRldkdkS2hwOVE0Zw?oc=5" target="_blank" rel="noopener">Will the Fed raise interest rates this year? Divided economists weigh in - ABC News - Breaking News, Latest News and Videos</a> <span class="src">— ABC News - Breaking News, Latest News and Videos</span></li><li><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPUHVNelo1UmRFOC1lSzJ2VG4ybU1hYUxnX3huX21KbDJLUENQMzBKN1VsMmNyb3RmT05jMmR0SDh3V1dKUmtGNlJiNlhJWjlIY0xkbVVoY2drWUNJaUJ3Uk1QZzhqUGotMXFRLUdYek00cUZ2NjZMX2tPdGdKUVVOR21fLW7SAYoBQVVfeXFMTWRqeVlXb3h0T3IwejZvZ1ZjSG9aWXdHZkI0cElETlk2c1BsbUNXRGF2X28wbzBXdmp4WE0xdGtFWXBEVEdaNjdEcWlfNG9nelg1bUtkVF9TYXFMSlJPamthRHIyUGhlU19YeV83a3VfYUdpZ2pnS2NyVE1OSi1IWW5zWGtRUm5oM193?oc=5" target="_blank" rel="noopener">New York Federal Reserve president forecasts more rate hikes in 2027 - The Hill</a> <span class="src">— The Hill</span></li><li><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE04NXZfLTlEU3FzVzdkbWlVVmNQUm5EMUV0WW0tY2VCeW9pUTMxZ1RfUkQ3cThhLXBteEpzZ3ZwVkpQZUFValZ0ZWdIVmJZWGhleDRiRzRTUElZYWpDRmpwZHZJNlhXWGxSTmlrR2JBUGdzdVE0UHBuOHNMSS3SAYIBQVVfeXFMTU55VnZRaDUwSzFPWXZRMUY0NVdzRmNjRi1iUEEyNlJJNU96NXNQcG1SZDZNRVV5X01ObTlTWElYcTRaQ3dLVGpSSXgtRXNlQTFfTDFCbTdYUThLU3Rhd2tLUXdRamhoM08xaUp1ZVdsbk9tV2cxNU1BV0I5aElLME94UQ?oc=5" target="_blank" rel="noopener">New York Fed President Williams points to more rate hikes, cites AI&#x27;s impact - CNBC</a> <span class="src">— CNBC</span></li><li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOem54TUFGb1lkZTBfdm5MTzZfb3N4Z2xNbm1Wb0d1Uk8yM2E2QmpkTkVEQnhNUlhGaFNldjlMSnJBNG9oTFA5dDVQa0pvWDlnREZSN1NORzExV3Q4NmZmM01zSmFjQ3NLN1RHcENDcFZtZTdfbG1ZMmhxRzBGSWpJWjRiOTZsclNWTDBwYmFPM2h4WVNOeEptS2hURDJzN3Bmak5ZZHc5WTJkQ1doZFlBd2xhbw?oc=5" target="_blank" rel="noopener">Federal Reserve Vice Chair Williams stated that further interest rate hikes may be necessary next year, while JPMorgan lowered its S&amp;P 500 target to 7,700 points. - Moomoo</a> <span class="src">— Moomoo</span></li></ul>
+        </div>
+        <div class="macro-block">
+          <h3>European Central Bank policy <span class="tag flat">Misto</span></h3>
+          <ul><li><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOV3lGU1JPY1JHd3JVc2Q4dDM0RXJ1UUR5WmYxS0VkNWlJaVVscXpCUy1ZTXFQczJEZnBkTEhtUF9Yc2R4S3VaRWFocFhBcDI3ZE9OSTByVUl5TmcydVRKcXdGUUFIdU9fOXRPRUtDdlN3aEtIY3ctNjMyem1MWXhtSGFNUlRFVTdCc0JUeUhHU3VoSHA3c25MTjV1TXlJa0pwOE1tbjVvWjBDb3lYN2hiUEV6NUg?oc=5" target="_blank" rel="noopener">U.S. Treasury Yields Decline Following Mixed Wholesale Price Data - WSJ</a> <span class="src">— WSJ</span></li><li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNS1RxdkdUNW5tSVp3aGNJRVRqNWJ4NHBrRUFENFA1dXp6SnVjcEpPQjRLdmtNa2tmVHhYdHJiNng5VFhZZEVHU0FxaXZDb0djcEFDZVFHTS1FeEFGS2J2OVU1U3VZUGlMOTZKYkFVYW5yLW9ISGVWOU4zZjN3VkI3RloyQnAtTU5qdnM2Sm1Gak5sYjNITWppRERZckRVMW1WU29lZXVoZw?oc=5" target="_blank" rel="noopener">Lagarde’s Early Exit Clouds the ECB’s Rate Outlook - Bloomberg</a> <span class="src">— Bloomberg</span></li><li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxQQlNtcllGTEczWF9IdWdYMjdxeWVyNGE5TkVjNTZrOVg0eWd2Nl9JNDlNUGNqLWVHMnZGMXpFMHZ6eTJWbFRheDZRd2pSSVpWSWhnWFBxTWhIdTEyWlZsT0VwVUFXcmczWEduYVpMQjZKZmF5Vlh4VnBwalFRZTZ2TVl1bGE1aXExQnFsNUwxeEVDdWJkY29jSw?oc=5" target="_blank" rel="noopener">Spotlight on Draghi as ECB holds policy unchanged - FOREX.com</a> <span class="src">— FOREX.com</span></li><li><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxNU2FWRnlqSV91WHhFdjBRTkN1aUlJQ0VwemViYWF0dzlDaWFtRVBjRDN0Zjg3cE9YY0E4UTM5TExHbk50WnBGV3E2NndQRjBReUpFMk9GWVJBVnN0bGVNeU1RMVUwejNjemhvNFFjWkxrWmtpOUNuVkZUTkk3bjBfOWRENmY1Rl90dkF6YmlROW43TC16RWhSM09IWkY?oc=5" target="_blank" rel="noopener">European stocks fall to multi-week lows before central bank decisions - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></li><li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOam5CX1NhYmhpSzNucmtSUFlZN1MwRjBoNHRyalJSdzRZek9ocXZTSGlYXy1sZFRvYm9fZVRQS1FUSU1BOUF5MWo3UnVIbDNUN0ZvOFgxN1p0RHZKTzRWdUh6MjA3ZVdlRmJmQjNxQVlBTGxhSnJYZTRaQTc3ZjZRb3oxejZOS2NMQkJNUnoxbl8?oc=5" target="_blank" rel="noopener">Market Minute: Global central banks poised to raise rates - The Real Economy Blog</a> <span class="src">— The Real Economy Blog</span></li></ul>
+        </div>
+        <div class="macro-block">
+          <h3>stock market today <span class="tag flat">Misto</span></h3>
+          <ul><li><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM1lYVEQ0S2k5anVQTXpvMG54RGpRNmVQOW9WOVI0b3pBZ1ZjZjI2X0NIUm9XeDFhTnUwRWdRWWFMTkhnTW0zOEtHWFBkQzY3QjZYeEVDSDloZHZaQ2R0a21PQXFHLXVyYlV5VWsxb0J3XzF3U1Y3dERXdUVXakNHZUtjenctTmkwcFlyc0lZTDhZWXJ0dzMyTlFuMHd0cnpZZnFUMFliU0tsN3d5YS1Tc2QtbngySnlYV3YyN0xFcU1VTzV2Y1BCLQ?oc=5" target="_blank" rel="noopener">Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News - Investor&#x27;s Business Daily</a> <span class="src">— Investor&#x27;s Business Daily</span></li><li><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQN0lYQ2w4UVNmVEQ0Z0lnaGpnTGZycmo2YXhZNUxPVTY1YUNHTkVySkRPcTBQcE5Rd18tbFoyNHQzc1dScWJnT0tVZjh6T01BUUJTS0FLanh6WGZmNHRfM3JmQjRKMWlUNEd4TjBRSk1mS25pVWR1WHJkQWJSWUhVcW9QRkgxd2RzMnRKa3luRmN2cHlid1U0U3VxX1VfaERaYUNmbXM5T29kcWdQUmZSVHAwX0h0Zw?oc=5" target="_blank" rel="noopener">Stock Market Today, Dec. 15: Oracle&#x27;s Gains Aren&#x27;t Enough to Overcome Sticky Inflation Data - Nasdaq</a> <span class="src">— Nasdaq</span></li><li><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5YQ25pbTVWUFNjZ29oZXZpRFBzSTJUbnFwZENKWGw3NC1MTkxub19DRHBkZUQ1R3cyVktldlRyeTBUUjhudUN6cEV5MkFxbEdVWm9EcmltXzVSV2FfREF6ZTRPaHk?oc=5" target="_blank" rel="noopener">The Dow just wiped out its 2026 gains - CNN</a> <span class="src">— CNN</span></li><li><a href="https://news.google.com/rss/articles/CBMigAJBVV95cUxNdHZRTVhzU2Y0QUtrZ2VHU21ZYnNLQ1R2MUVIc283QmVFeUgzbDFjczRFSFhBVnNibTlDZWU3cTl3SnlIRnVGRW5LSmVRMkRfcElMeXlqWWhQUkdQMG5zckFsSUQtVXJpNVRYa3ZfX2xSVzhwOVQ4YWxYSEtYQ0Z5UXBCdWlXQlF6bUdPX3RWRWRfN1NRUnpYOGcwVTFYY0QwYnhZOW9WQWJUd3MtRWFqTTk2YzlvTWREOXhKcW9hWUY2ekZPQV9EY0lMZ3c4RU5GNEM5RFZGVElNd00wZzdPcjllYVZ6SjQ4aXlSNUNablB6bFpmXzBHZFdEa0JDRmdM?oc=5" target="_blank" rel="noopener">Stock Market Today, Dec. 15: Why Nvidia Stock Plunged Today as AMD and Broadcom Bucked the Semiconductor Sell-Off - The Motley Fool</a> <span class="src">— The Motley Fool</span></li><li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPV3lUUl9JZTVqN3FHeHVCZHJVMXp3RkRjTVZLVjQxRHdNNG91MmdTTHhZSXJXR1pxdXFFYS1wOGx4VjJTcFd2bUJPX09pNlp4Y2JhVVZEekRZX3k2WTdmeWJjdzdELTdyWTh3U05Qek9pR3RxcVcyMkZtbmhlazNPOUwzbUN4RUtNelFOTVZzT2NaUXNER0JnSkd4b2x3dUQ0OW8wMlZxdnhXRFVzVDZFQ292cw?oc=5" target="_blank" rel="noopener">Dow Dives 786 Points as American Express, Visa Slide: Stock Market Today - Kiplinger</a> <span class="src">— Kiplinger</span></li></ul>
+        </div>
+        <div class="macro-block">
+          <h3>geopolitical risk markets oil <span class="tag flat">Misto</span></h3>
+          <ul><li><a href="https://news.google.com/rss/articles/CBMirAFBVV95cUxNODNPbTlrTDk3MmROaUdxTnNzSjZXNjFaR3VDMWZwMjlWMDh4NksyUUZBYVBfUWp0R0Z0WnZtcGVzVDQySW0xa1R6QTNVbzZWNmphU19sTE9PaV9vaXVVMlBCcW05RlVrNzRtTGI3NGVKTi05cWRETE1pSTFvZFBja2FHVEJyenhkR3N3SXFWbVBPdVZiUWZfVThnZEN0NTQ3WWtxVk05aWF3WlJm?oc=5" target="_blank" rel="noopener">Oil Falls Further as Global Surplus Prospects Outweigh Hormuz Risks - WSJ</a> <span class="src">— WSJ</span></li><li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOVkMwcWlhMDZyVGJWYm55VkpHWDcwZjRHa29jYWtOam5xZW9xRDVkN3N3Rl9oQmlQSFJRNTlDWm4yOHJybmZVRkF1cDRJMUpPRXdsYXB1UEhHSjlIZ3labHlmZDdsbjEzU3ZOc0NrNlU2SEd6NUUtMER0VjBHaVMxY2R2TFJmUHdpMTNfRHJBQ2pob182ZHhsMzk2RnhESGNyQ3VJS056WWJwakh3WTlz?oc=5" target="_blank" rel="noopener">The new (im)balances in the oil market: Christmas special - CaixaBank Research</a> <span class="src">— CaixaBank Research</span></li><li><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPb3hXbFp0ZXp6UHVLc1VxTjVQWEduc1k4ZnIySnVDeFFEWl84cTZGblFxU0k0cUtmSlczYmxwSXMwd3AtWUd4WnY2NUFVblgzZ2NobjFQcnZTdHF1NjEzZklWV0Z5RmcyaFdCTjZJcGNGdXRka3VTMVlXamt4LTBFVnU1YWs2TndJZGp1eWlrVUFqNGdtU3VIb0VDeVRCei04RXptcTRYbmxGTHFTTHc?oc=5" target="_blank" rel="noopener">Oil Slides as Glut Fears Eclipse Tanker Attacks - Rigzone</a> <span class="src">— Rigzone</span></li><li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOTjNFYXZxdjR4ajVFalRORWRNOFBBR2I3dkw4UTIyRFFfUnZIY2VtcUt1SlNOUEtkMVRHWnFnLUc3dFFSaDFILUpMUkhwbGx1bjl5cGl2VGNManU3ZnV4VWZVeVNzR1VGMWxlOUx1emwta1RiblR6OTVGVTY0T0NManp3bWh2VlN3N1R4c2xvaTNtcmFCMENxbTJydS0wOTF0NE1KV0otSzBiVk95SWlkT3J4b2Q4LVhPaTBHRkJfLWs?oc=5" target="_blank" rel="noopener">OIL IN 2026 – Analysts Hike Oil Outlook on Geopolitical Risks, Oversupply Concerns Limit Upside - EnergyNow.com</a> <span class="src">— EnergyNow.com</span></li><li><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxPU0plalBreVZxTk1aSHpUVUxublRPUFNWSUlpblFabHBjODY1TXdocmxmYVlCbTVzekwwbUJJa2xJOW80YWxGRGEtamlDUEJCTnRZbjBCNXdoS1dUcFZybW5GOFpBZkZPRG5aNjFXWERhYklJa042WlFQZ09TZEtMSUI4TldaUTVJeHpMSEwtUVFiZkU1QURhcWdsLXZQbzNsdEo1Z2EzNnZ3T2lhcHNKM09TcGYwZ0JjNUM2amdrcl8yMmc2QTlhTGVnVFBKc1N0cno0b1dQeEVLNHFvYlZUTU1mdW0?oc=5" target="_blank" rel="noopener">Crude oil slides to four-month lows as global oversupply concerns outweigh Hormuz risks - TradingView</a> <span class="src">— TradingView</span></li></ul>
+        </div>
+        <div class="macro-block">
+          <h3>inflation report markets <span class="tag flat">Misto</span></h3>
+          <ul><li><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQM1lYVEQ0S2k5anVQTXpvMG54RGpRNmVQOW9WOVI0b3pBZ1ZjZjI2X0NIUm9XeDFhTnUwRWdRWWFMTkhnTW0zOEtHWFBkQzY3QjZYeEVDSDloZHZaQ2R0a21PQXFHLXVyYlV5VWsxb0J3XzF3U1Y3dERXdUVXakNHZUtjenctTmkwcFlyc0lZTDhZWXJ0dzMyTlFuMHd0cnpZZnFUMFliU0tsN3d5YS1Tc2QtbngySnlYV3YyN0xFcU1VTzV2Y1BCLQ?oc=5" target="_blank" rel="noopener">Stock Market Today: Dow Wipes Out 2026 Gains As Nvidia Shares Drop On More China Chip News - Investor&#x27;s Business Daily</a> <span class="src">— Investor&#x27;s Business Daily</span></li><li><a href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxQTjJyUGR3S3RXQ1VmaDByenVwelpMeERBQ1lEMnA5TWlzZGdqWWYybHgwX2xtUHlWa2I2ZWxnc1p5T2ZvVWJWM2xuUE9DYy1Nb0FqcTk2MjdQZlRGdkdyNUJjYWZPTDRwTmxOSHBKV3dLZ1kyT192N2pRQ25UX0dmdnUyeTAwX0FjZFFRckpXZWVTclBwWllhbFVxejgyOV9BRHBKNF8zbWtFUUhORE9Eb01Mb2RmUWNsM0U4ZzZBUWJvZHJGdTlYTHFJT1kzdWJqODROal8zVXNUWkND?oc=5" target="_blank" rel="noopener">Hotter-than-expected wholesale inflation keeps Fed rate hike in play for January - Yahoo Finance</a> <span class="src">— Yahoo Finance</span></li><li><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQTGlXVXNSLWR4T1p2UXJ5dzJyaVV2MXAtSlVYU3F2UHBRSVA0Wl81OWY2anJkMVZZY1Y5dE1SdkxkNkk1OTRkcS1lNmZrUmNyZmMydXBUVmNWNklMaFRHTFRYS0ZwUXlVT1ZiQ25VNE5Oa282eDdyeURQY0tCNUtlUFVxQTZhbHRaR2RjLQ?oc=5" target="_blank" rel="noopener">Dow Drifts Into Red Amid Inflation Fears While Oracle Stock Jumps | Markets P.M. for Dec. 15 - WSJ</a> <span class="src">— WSJ</span></li><li><a href="https://news.google.com/rss/articles/CBMipwFBVV95cUxOZDBXM09LSE5KNmtFLXVoOE55N08zcmFqRW1jVTh5eTl2bUZiZkFrZzZiVmJhdWNZRkp0NDVHWnJVdTdlMEhObVhXNFJXWlVMQkt6cTh5T0dqQUhqMEFQSDIxTElRX1N3bEZvSkdlUTZUbllfLWZoLXctYWozMFZKeTVjZ0NxVmdtY1EtbEF4YUV1QmVPdlpWTThpR3FsSkVwaHlINXBhUQ?oc=5" target="_blank" rel="noopener">US monthly producer prices ease; underlying trend firmer - Reuters</a> <span class="src">— Reuters</span></li><li><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxPLThaaHhDUDZaLVIwX1BlWmdwNDdwMUJmZVJGSmk1Umx5SzBEQVhKNk83OUtDYzZENVBVNG13ckl3SE4wYnJ6ZERNZW9fS2FBNEk3cFlrMHBrU0VqWVZRUTlvV0tHeFh2UUhabDIxZkkzQTdNOFhsZXF2NzRLbXVUOEFpbDlqZW9BTXA0bjhUS29iUllSUkRaNXVqQU0xeXZjeU5pN002WXE0WGhHdlF5TzJZSHl6ZWVJYkN3?oc=5" target="_blank" rel="noopener">Crypto Prices Today, Dec. 15: Bitcoin Slides Toward $45,000 as Sticky Inflation Fuels Rate Hike Fears and a Stronger Dollar - Nasdaq</a> <span class="src">— Nasdaq</span></li></ul>
+        </div>
+    </div>
+    <div class="section">
+      <h2>Track record del segnale</h2>
+      <div class="tr-grid">
+        <div class="tr-card">
+          <div class="tr-label">Positivo</div>
+          <div class="tr-stat pos">53%</div>
+          <div class="tr-sub">direzione indovinata su 255 segnali</div>
+          <div class="tr-sub">rendimento medio: +0.51%</div>
+        </div>
+        <div class="tr-card">
+          <div class="tr-label">Negativo</div>
+          <div class="tr-stat neg">42%</div>
+          <div class="tr-sub">direzione indovinata su 165 segnali</div>
+          <div class="tr-sub">rendimento medio: +1.45%</div>
+        </div></div>
+    </div>
+    <div class="section">
+      <h2>Calcolatore di size</h2>
+      
+    <table class="size-table">
+      <thead><tr><th>Titolo</th><th>Size</th><th>Azioni</th><th>Stop ipotetico</th><th>Controvalore</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="tk" data-label="Titolo">AAPL</td>
+          <td class="num" data-label="Size">23.8% del capitale</td>
+          <td class="num" data-label="Azioni">7.16</td>
+          <td class="num" data-label="Stop ipotetico">4.2%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 2,383</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">MSFT</td>
+          <td class="num" data-label="Size">14.3% del capitale</td>
+          <td class="num" data-label="Azioni">3.34</td>
+          <td class="num" data-label="Stop ipotetico">7.0%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,431</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">GOOGL</td>
+          <td class="num" data-label="Size">13.9% del capitale</td>
+          <td class="num" data-label="Azioni">5.22</td>
+          <td class="num" data-label="Stop ipotetico">7.2%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,391</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">AMZN</td>
+          <td class="num" data-label="Size">16.2% del capitale</td>
+          <td class="num" data-label="Azioni">6.39</td>
+          <td class="num" data-label="Stop ipotetico">6.2%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,619</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">NVDA</td>
+          <td class="num" data-label="Size">7.3% del capitale</td>
+          <td class="num" data-label="Azioni">5.94</td>
+          <td class="num" data-label="Stop ipotetico">13.6%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 734</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">META</td>
+          <td class="num" data-label="Size">12.3% del capitale</td>
+          <td class="num" data-label="Azioni">1.87</td>
+          <td class="num" data-label="Stop ipotetico">8.1%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,231</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">TSLA</td>
+          <td class="num" data-label="Size">9.5% del capitale</td>
+          <td class="num" data-label="Azioni">2.62</td>
+          <td class="num" data-label="Stop ipotetico">10.5%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 952</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">JPM</td>
+          <td class="num" data-label="Size">20.1% del capitale</td>
+          <td class="num" data-label="Azioni">6.83</td>
+          <td class="num" data-label="Stop ipotetico">5.0%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 2,008</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">XOM</td>
+          <td class="num" data-label="Size">22.9% del capitale</td>
+          <td class="num" data-label="Azioni">15.12</td>
+          <td class="num" data-label="Stop ipotetico">4.4%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 2,286</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ASML.AS</td>
+          <td class="num" data-label="Size">12.3% del capitale</td>
+          <td class="num" data-label="Azioni">1.02</td>
+          <td class="num" data-label="Stop ipotetico">8.1%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,233</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">MC.PA</td>
+          <td class="num" data-label="Size">20.4% del capitale</td>
+          <td class="num" data-label="Azioni">5.36</td>
+          <td class="num" data-label="Stop ipotetico">4.9%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 2,038</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">SAP.DE</td>
+          <td class="num" data-label="Size">19.9% del capitale</td>
+          <td class="num" data-label="Azioni">10.80</td>
+          <td class="num" data-label="Stop ipotetico">5.0%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,988</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ENI.MI</td>
+          <td class="num" data-label="Size">24.6% del capitale</td>
+          <td class="num" data-label="Azioni">105.32</td>
+          <td class="num" data-label="Stop ipotetico">4.1%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 2,457</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">UCG.MI</td>
+          <td class="num" data-label="Size">17.4% del capitale</td>
+          <td class="num" data-label="Azioni">22.17</td>
+          <td class="num" data-label="Stop ipotetico">5.8%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 1,738</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">BTC-USD</td>
+          <td class="num" data-label="Size">5.9% del capitale</td>
+          <td class="num" data-label="Azioni">0.01</td>
+          <td class="num" data-label="Stop ipotetico">17.1%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 586</td>
+        </tr>
+        <tr>
+          <td class="tk" data-label="Titolo">ETH-USD</td>
+          <td class="num" data-label="Size">6.6% del capitale</td>
+          <td class="num" data-label="Azioni">0.47</td>
+          <td class="num" data-label="Stop ipotetico">15.3%<div class="tk-name">2.0× ATR</div></td>
+          <td class="num" data-label="Controvalore">EUR 656</td>
+        </tr></tbody>
+    </table>
+    <p class="src" style="margin-top:12px;">
+      Calcolo aritmetico sui TUOI parametri (capitale EUR 10,000,
+      rischio 1.0% a operazione). Lo stop ipotetico usa l'ATR (volatilità reale
+      delle ultime settimane) per ogni titolo quando disponibile, invece di un numero identico per tutti —
+      altrimenti torna al valore fisso in "default_stop_loss_pct". Non è collegato al sentiment del giorno
+      e non è un consiglio su quale titolo aprire. Modifica i parametri in watchlist.json con i tuoi numeri
+      reali; sono placeholder finché non lo fai.
+    </p>
+    </div>
+    <div class="section">
+      <h2>Report precedenti</h2>
+      <p class="archive"><a href="archive/2026-12-15.html">2026-12-15</a><a href="archive/2026-12-11.html">2026-12-11</a><a href="archive/2026-12-10.html">2026-12-10</a><a href="archive/2026-12-09.html">2026-12-09</a><a href="archive/2026-12-08.html">2026-12-08</a><a href="archive/2026-12-07.html">2026-12-07</a><a href="archive/2026-12-04.html">2026-12-04</a><a href="archive/2026-12-03.html">2026-12-03</a><a href="archive/2026-12-02.html">2026-12-02</a><a href="archive/2026-11-30.html">2026-11-30</a><a href="archive/2026-11-27.html">2026-11-27</a><a href="archive/2026-11-26.html">2026-11-26</a><a href="archive/2026-11-25.html">2026-11-25</a><a href="archive/2026-11-24.html">2026-11-24</a><a href="archive/2026-11-23.html">2026-11-23</a><a href="archive/2026-11-20.html">2026-11-20</a><a href="archive/2026-11-19.html">2026-11-19</a><a href="archive/2026-11-18.html">2026-11-18</a><a href="archive/2026-11-17.html">2026-11-17</a><a href="archive/2026-11-16.html">2026-11-16</a><a href="archive/2026-11-13.html">2026-11-13</a><a href="archive/2026-11-12.html">2026-11-12</a><a href="archive/2026-11-11.html">2026-11-11</a><a href="archive/2026-11-10.html">2026-11-10</a><a href="archive/2026-11-09.html">2026-11-09</a><a href="archive/2026-11-06.html">2026-11-06</a><a href="archive/2026-11-05.html">2026-11-05</a><a href="archive/2026-11-04.html">2026-11-04</a><a href="archive/2026-11-03.html">2026-11-03</a><a href="archive/2026-11-02.html">2026-11-02</a></p>
+    </div>
+  </div>
+  <footer>
+    Generato automaticamente da notizie pubbliche (Google News) e prezzi Yahoo Finance.
+    Non è consulenza finanziaria: sentiment, track record e size sono informazioni e aritmetica,
+    non un consiglio di acquisto o vendita — nessuna sezione di questa pagina ti dice cosa fare.
+    Verifica sempre le fonti originali prima di ogni decisione.
+  </footer>
+</div>
+</body>
+</html>
