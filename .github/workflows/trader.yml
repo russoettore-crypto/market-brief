@@ -1,0 +1,22 @@
+name: trader
+on:
+  schedule:
+    - cron: "5 15 * * 1-5"   # 15:05 UTC = 10:05 ora di New York (inverno)
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install alpaca-py pandas
+      - run: python daytrader.py
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MODE: paper
+          ONE_SHOT: "1"
